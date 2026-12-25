@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="STOCKLY">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<title>STOCKLY | Inventory Management System</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--surface:#111522;--surface2:#171d2d;--surface3:#202940;--line:#29334a;--muted:#9aa7bf;--text:#f4f6fc;--blue:#477bff;--violet:#945bff;--accent:linear-gradient(115deg,#477bff,#945bff);--good:#55d6a0;--bad:#ff7187;--warn:#ffc66d;--shadow:0 18px 45px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% -10%,#1b2b59 0,transparent 35%),radial-gradient(ellipse at 100% 0%,#28194d 0,transparent 28%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:1120px;margin:auto;padding:18px 16px 110px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 22px}.brand{display:flex;align-items:center;gap:11px}.brand img{width:44px;height:44px;object-fit:cover;border-radius:13px;box-shadow:0 0 22px #586cff55}.brand-name{font-size:23px;font-weight:900;letter-spacing:1.6px}.brand-sub{font-size:10px;letter-spacing:1.7px;color:var(--muted);margin-top:3px}.version{font-size:10px;font-weight:800;letter-spacing:.8px;color:#c5caff;border:1px solid #554b8a;background:#201b39;padding:8px 10px;border-radius:30px;white-space:nowrap}.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#aab8dc;text-transform:uppercase}.heading{font-size:27px;font-weight:850;letter-spacing:-.7px;margin:6px 0}.lead{color:var(--muted);font-size:13px;line-height:1.5}.headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 18px}.panel{background:linear-gradient(145deg,#141a29ee,#101522f2);border:1px solid var(--line);border-radius:19px;padding:17px;margin:13px 0;box-shadow:var(--shadow)}.panel-title{font-size:16px;font-weight:800;margin:0 0 13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:linear-gradient(145deg,#1b2540,#151a29);border:1px solid #303d5c;border-radius:16px;padding:15px;min-width:0}.stat-label{color:var(--muted);font-size:11px}.stat-value{font-size:clamp(19px,3vw,26px);font-weight:850;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat-note{font-size:10px;color:#9daed0;margin-top:4px}.accent-text{background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}.btn{border:0;border-radius:12px;padding:12px 15px;min-height:44px;color:white;font-size:13px;font-weight:800;background:var(--accent);box-shadow:0 6px 18px #5a69ff33}.btn.secondary{background:#202940;border:1px solid #3b4968;box-shadow:none;color:#edf1ff}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:#cbd5eb}.btn.danger{background:#452431;border:1px solid #744051;box-shadow:none;color:#ffdce4}.btn.small{padding:8px 11px;min-height:35px;font-size:11px}.btn.full{width:100%}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions>*{flex:1}.quick-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin:15px 0}.quick-actions .btn{min-height:54px}.section-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.section-row h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px;line-height:1.5}.field{margin:12px 0}.field label{display:block;color:#b8c4db;font-size:11px;font-weight:700;margin:0 0 7px}.field input,.field select,.field textarea,input.control,select.control{width:100%;min-height:45px;padding:12px 13px;border:1px solid #35415a;border-radius:11px;background:#0b101b;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:#7188ff;box-shadow:0 0 0 3px #627aff20}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.product{background:#151c2b;border:1px solid #2d3850;border-radius:15px;padding:14px;margin:9px 0}.product-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.product-name{font-weight:800;font-size:15px}.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #394765;background:#202a40;color:#d9e2f5;border-radius:30px;padding:5px 8px;font-size:10px;font-weight:700}.chip.good{color:var(--good);border-color:#285c4c;background:#142b27}.chip.warn{color:var(--warn);border-color:#66502c;background:#302719}.stockline{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.stockline span{font-size:11px;color:#bdc9df;background:#20283a;padding:6px 9px;border-radius:8px}.stockline b{color:#fff}.empty{padding:25px 12px;text-align:center;color:var(--muted);font-size:13px}.empty-icon{font-size:28px;margin-bottom:8px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.tab{border:1px solid #34405a;background:#161e2e;color:#b8c5dc;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:800;white-space:nowrap}.tab.active{background:var(--accent);border-color:transparent;color:#fff}.quality{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quality button{border:1px solid #3a4762;background:#1a2437;color:#e8edfa;border-radius:11px;padding:13px;font-weight:900}.quality button.selected{border-color:#8290ff;background:#262a54;box-shadow:inset 0 0 0 1px #8290ff}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:460px}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid #2b354b;white-space:nowrap}th{font-size:10px;color:#9eacc6;text-transform:uppercase;letter-spacing:.6px}.positive{color:var(--good)}.negative{color:var(--bad)}.notice{background:#1b2440;border:1px solid #3d4d7b;border-radius:12px;padding:12px;color:#c5d0ed;font-size:11px;line-height:1.5;margin:12px 0}.notice.warn{background:#302719;border-color:#66502c;color:#ffe0a6}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#03050bd9;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal{width:min(100%,560px);max-height:92vh;overflow:auto;background:#111725;border:1px solid #394562;border-radius:22px;padding:19px;box-shadow:0 25px 90px #000b}.modal h2{margin:0 0 6px;font-size:19px}.close-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.bottomnav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0b0e18ed;backdrop-filter:blur(18px);border-top:1px solid #283149;padding:9px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.navbtn{border:0;background:transparent;color:#8794ad;font-size:9px;font-weight:750;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}.navbtn .ico{font-size:19px}.navbtn.active{color:#aebcff}.navbtn.active .ico{filter:drop-shadow(0 0 7px #777cff)}.scanner{background:#05070d;border:1px solid #35405a;border-radius:14px;overflow:hidden;min-height:30px}.footer{border-top:1px solid #273149;margin-top:28px;padding:18px 5px;text-align:center;color:#71809b;font-size:10px;line-height:1.8;letter-spacing:.4px}.footer strong{color:#b9c5e0}.status{color:var(--good);font-weight:800}.divider{height:1px;background:#29334a;margin:14px 0}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini-box{background:#1a2233;border-radius:11px;padding:11px}.mini-box small{display:block;color:var(--muted);font-size:10px}.mini-box b{display:block;margin-top:5px;font-size:16px}.hidden-file{display:none!important}
+@media(max-width:650px){.app{padding:14px 12px 105px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{font-size:24px}.headrow{align-items:flex-start;flex-direction:column}.headrow>.btn{width:100%}.topbar{margin-bottom:18px}.version{font-size:9px;padding:7px 8px}.brand-name{font-size:21px}.panel{padding:14px}.quick-actions{grid-template-columns:1.15fr 1fr}.stat{padding:13px}}
+@media(min-width:800px){.bottomnav{position:static;max-width:600px;margin:24px auto 0;border:1px solid #29334a;border-radius:15px;padding:8px;background:#0c101b}.app{padding-bottom:30px}.navbtn{font-size:10px}}
+
+.auth-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 15% 0%,#1b2b59 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#28194d 0,transparent 30%),#090b12;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.auth-card{width:min(100%,440px);background:#111725;border:1px solid #35415a;border-radius:22px;padding:22px;box-shadow:0 25px 80px #0009}
+.auth-logo{width:62px;height:62px;border-radius:17px;display:block;margin:0 auto 12px;box-shadow:0 0 28px #6876ff55}
+.auth-title{text-align:center;font-size:25px;font-weight:900;letter-spacing:2px}
+.auth-sub{text-align:center;color:#9aa7bf;font-size:10px;letter-spacing:1.6px;margin:5px 0 22px}
+.auth-card h2{text-align:center;font-size:20px;margin:0 0 7px}.auth-card .lead{text-align:center;margin-bottom:16px}
+.auth-card .field{margin:11px 0}.auth-card .btn{width:100%;margin-top:8px}.auth-card .btn.google{background:#f4f5f8;color:#20232b;box-shadow:none}
+.auth-message{font-size:12px;line-height:1.5;color:#aebcff;min-height:18px;margin-top:10px;text-align:center}
+.auth-divider{display:flex;align-items:center;gap:10px;color:#77839a;font-size:10px;margin:14px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#303b52;flex:1}
+.cloud-pill{font-size:10px;color:#9be2c1;border:1px solid #285c4c;background:#142b27;border-radius:20px;padding:6px 9px}
+</style></head>
+<body>
+<div id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <img class="auth-logo" src="icon.png" alt="STOCKLY">
+  <div class="auth-title">STOCKLY</div>
+  <div class="auth-sub">INVENTORY MANAGEMENT SYSTEM</div>
+  <h2 id="authHeading">Zaloguj się</h2>
+  <div class="lead" id="authLead">Zaloguj się, aby otworzyć swój magazyn w chmurze.</div>
+  <div class="field"><label>Adres e-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="twoj@email.com"></div>
+  <div class="field"><label>Hasło</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimum 8 znaków"></div>
+  <button class="btn full" id="emailLogin">Zaloguj się</button>
+  <button class="btn secondary full" id="emailSignup">Utwórz konto e-mail</button>
+  <div class="auth-divider">LUB</div>
+  <button class="btn google full" id="googleLogin">Kontynuuj z Google</button>
+  <div class="actions"><button class="btn ghost small" id="resetPassword">Nie pamiętam hasła</button></div>
+  <div class="auth-message" id="authMessage"></div>
+  <div class="muted" style="text-align:center;margin-top:14px">Dane magazynu są przechowywane online. Do pracy wymagane jest połączenie z internetem.</div>
+ </div>
+</div>
+<div class="app" id="stocklyApp" style="display:none">
+<header class="topbar"><div class="brand"><img src="icon.png" alt="STOCKLY"><div><div class="brand-name">STOCKLY</div><div class="brand-sub">INVENTORY · SALES · ANALYTICS</div></div></div><div style="display:flex;align-items:center;gap:8px"><span class="cloud-pill" id="cloudStatus">CLOUD CONNECTED</span><button class="btn ghost small" id="logoutBtn">Wyloguj</button><span class="version">VERSION 4.0</span></div></header>
+<main>
+<section id="page-home" class="page active">
+<div class="headrow"><div><div class="eyebrow">Overview / Dashboard</div><div class="heading">Podsumowanie</div><div class="lead">Kontroluj magazyn. Analizuj sprzedaż. Rozwijaj handel.</div></div><span class="chip good">● SYSTEM OPERATIONAL</span></div>
+<div class="stats">
+<div class="stat"><div class="stat-label">Produkty w bazie</div><div class="stat-value" id="sProducts">0</div><div class="stat-note">Aktywne pozycje</div></div>
+<div class="stat"><div class="stat-label">Stan magazynu</div><div class="stat-value" id="sStock">0 szt.</div><div class="stat-note">Dostępne sztuki</div></div>
+<div class="stat"><div class="stat-label">Przychód</div><div class="stat-value" id="sRevenue">0 zł</div><div class="stat-note">Zarejestrowana sprzedaż</div></div>
+<div class="stat"><div class="stat-label">Zysk szacunkowy</div><div class="stat-value accent-text" id="sProfit">0 zł</div><div class="stat-note">Po kosztach i opłatach</div></div>
+</div>
+<div class="quick-actions"><button class="btn" id="quickSale">▦ &nbsp; Skanuj / Sprzedaj</button><button class="btn secondary" id="quickAdd">＋ &nbsp; Dodaj produkt</button></div>
+<div class="panel"><div class="section-row"><h2>Ostatnie transakcje</h2><button class="btn ghost small" data-goto="sales">Zobacz wszystkie</button></div><div id="recentSales"></div></div>
+<div class="panel"><div class="section-row"><h2>Stan magazynu</h2><button class="btn ghost small" data-goto="products">Otwórz magazyn</button></div><div id="homeProducts"></div></div>
+</section>
+<section id="page-products" class="page">
+<div class="headrow"><div><div class="eyebrow">Inventory / Catalog</div><div class="heading">Magazyn produktów</div><div class="lead">Zarządzaj produktami, stanami i kolejnymi dostawami.</div></div><button class="btn" id="addProduct">＋ Dodaj produkt</button></div>
+<div class="field"><input id="productSearch" class="control" placeholder="Szukaj po nazwie lub kodzie EAN..."></div><div id="productList"></div>
+</section>
+<section id="page-sales" class="page">
+<div class="headrow"><div><div class="eyebrow">Sales / Transactions</div><div class="heading">Sprzedaż</div><div class="lead">Rejestruj transakcje i kontroluj ich rentowność.</div></div><button class="btn" id="newSale">＋ Nowa sprzedaż</button></div>
+<div class="stats"><div class="stat"><div class="stat-label">Transakcje</div><div class="stat-value" id="saleCount">0</div></div><div class="stat"><div class="stat-label">Średnia cena</div><div class="stat-value" id="avgSale">0 zł</div></div></div>
+<div class="panel"><div class="section-row"><h2>Historia transakcji</h2><select id="salesFilter" class="control" style="width:auto;min-width:130px"><option value="all">Wszystkie</option><option value="active">Sprzedane</option><option value="returned">Zwrócone</option></select></div><div id="salesTable"></div></div>
+</section>
+<section id="page-finance" class="page">
+<div class="headrow"><div><div class="eyebrow">Analytics / Performance</div><div class="heading">Finanse i analityka</div><div class="lead">Przychody, koszty, marża i wartość zapasów.</div></div></div>
+<div class="stats"><div class="stat"><div class="stat-label">Przychód netto*</div><div class="stat-value" id="fRevenue">0 zł</div></div><div class="stat"><div class="stat-label">Koszt sprzedanych sztuk</div><div class="stat-value" id="fCost">0 zł</div></div><div class="stat"><div class="stat-label">Zysk szacunkowy</div><div class="stat-value accent-text" id="fProfit">0 zł</div></div><div class="stat"><div class="stat-label">Wartość magazynu</div><div class="stat-value" id="fInventory">0 zł</div></div></div>
+<div class="panel"><h2 class="panel-title">Wyniki sprzedaży</h2><div id="financeSummary"></div><div class="notice">* Przychód netto w tym zestawieniu oznacza cenę sprzedaży pomniejszoną o wpisane prowizje i koszty wysyłki. To nie jest rozliczenie podatkowe.</div></div>
+<div class="panel"><h2 class="panel-title">Najlepiej sprzedające się produkty</h2><div id="topProducts"></div></div>
+</section>
+<section id="page-more" class="page">
+<div class="headrow"><div><div class="eyebrow">System / Settings</div><div class="heading">Więcej</div><div class="lead">Kopie zapasowe, korekty i informacje o systemie.</div></div></div>
+<div class="panel"><h2 class="panel-title">Bezpieczeństwo danych</h2><p class="muted">Dane STOCKLY są synchronizowane z bazą online. Eksport JSON pozostaje dodatkową kopią bezpieczeństwa.</p><div class="actions"><button class="btn" id="backupBtn">Pobierz kopię JSON</button><button class="btn secondary" id="csvBtn">Eksport CSV</button></div><div class="actions"><button class="btn secondary" id="importBtn">Przywróć kopię JSON</button><input id="importFile" type="file" accept="application/json" class="hidden-file"></div><div class="notice warn">STOCKLY wymaga internetu. GitHub Pages hostuje aplikację, a Supabase przechowuje prywatne dane konta. Zachowuj dodatkowe kopie JSON. </div></div>
+<div class="panel"><h2 class="panel-title">Narzędzia magazynowe</h2><p class="muted">Korekta stanu pozwala zapisać uszkodzenie, odnalezienie lub inną zmianę liczby sztuk.</p><button class="btn secondary full" id="adjustBtn">＋ Korekta stanu magazynowego</button></div>
+<div class="panel"><h2 class="panel-title">Informacje o STOCKLY</h2><div class="row"><span class="muted">Wersja</span><strong>4.0.0</strong></div><div class="row"><span class="muted">Moduł</span><strong>Inventory Management System</strong></div><div class="row"><span class="muted">Status</span><span class="status">● Operational</span></div><div class="row"><span class="muted">Przechowywanie</span><strong>Supabase Cloud</strong></div><div class="row"><span class="muted">Skanowanie</span><strong>Camera / EAN</strong></div></div>
+</section>
+</main>
+<nav class="bottomnav"><button class="navbtn active" data-page="home"><span class="ico">⌂</span>Start</button><button class="navbtn" data-page="products"><span class="ico">▣</span>Magazyn</button><button class="navbtn" data-page="sales"><span class="ico">↗</span>Sprzedaż</button><button class="navbtn" data-page="finance"><span class="ico">▥</span>Finanse</button><button class="navbtn" data-page="more"><span class="ico">•••</span>Więcej</button></nav>
+<footer class="footer"><strong>STOCKLY V4.0</strong> · INVENTORY MANAGEMENT SYSTEM<br>MANAGE SMARTER. SELL BETTER. · <span class="status">SYSTEM OPERATIONAL</span><br><span id="footerData">Cloud storage · Sign-in required</span></footer>
+</div>
+<div id="modalRoot"></div><div id="scannerModal" class="modal-backdrop hidden"><div class="modal"><div class="close-row"><div><h2>Skaner kodów</h2><div class="muted">Ustaw kod EAN w ramce aparatu.</div></div><button class="btn ghost small" id="closeScanner">Zamknij</button></div><div id="reader" class="scanner"></div><p class="muted">Wymagane jest połączenie HTTPS i zezwolenie Safari na użycie aparatu.</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('pl-PL',{style:'currency',currency:'PLN'}), uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2), now=()=>new Date().toISOString();
+let db={products:[],sales:[],movements:[]},activeProduct=null,scanner=null,scanCallback=null,saleCategory='A',saleProductId=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function normaliseBatch(b,p){return {id:b.id||uid(),qtyInitial:Number(b.qtyInitial??b.qty??0),costTotal:Number(b.costTotal??b.cost??0),stock:{A:Number(b.stock?.A||0),B:Number(b.stock?.B||0),C:Number(b.stock?.C||0)},createdAt:b.createdAt||b.created||p.createdAt||now()}}
+function normaliseProduct(p){let batches=Array.isArray(p.batches)?p.batches.map(b=>normaliseBatch(b,p)):[normaliseBatch({qtyInitial:p.qty||Object.values(p.stock||{}).reduce((a,b)=>a+Number(b||0),0),costTotal:p.cost||0,stock:p.stock||{A:0,B:0,C:0},createdAt:p.created},p)];return {id:p.id||uid(),name:String(p.name||'Produkt'),ean:String(p.ean||''),createdAt:p.createdAt||p.created||now(),batches}}
+
+const SUPABASE_URL = window.STOCKLY_CONFIG?.SUPABASE_URL || '';
+const SUPABASE_KEY = window.STOCKLY_CONFIG?.SUPABASE_ANON_KEY || '';
+let supabaseClient=null, currentUser=null, syncTimer=null, realtimeChannel=null, cloudReady=false, isApplyingCloud=false;
+function readLegacy(){
+ try{
+  let v4=JSON.parse(localStorage.getItem('stocklyV4')||'null');
+  if(v4&&Array.isArray(v4.products))return {products:v4.products.map(normaliseProduct),sales:Array.isArray(v4.sales)?v4.sales:[],movements:Array.isArray(v4.movements)?v4.movements:[]};
+  let v3=JSON.parse(localStorage.getItem('stocklyV3')||'null');
+  if(v3&&Array.isArray(v3.products))return {products:v3.products.map(normaliseProduct),sales:Array.isArray(v3.sales)?v3.sales:[],movements:Array.isArray(v3.movements)?v3.movements:[]};
+  let v2=JSON.parse(localStorage.getItem('sellStockV2')||'null');
+  if(v2&&Array.isArray(v2.products))return {products:v2.products.map(normaliseProduct),sales:(v2.sales||[]).map(s=>({...s,id:s.id||uid(),status:s.status||'sold',fee:Number(s.fee||0),shipping:Number(s.shipping||0),batchId:s.batchId||v2.products.find(p=>p.id===s.productId)?.batches?.[0]?.id})),movements:[]};
+  let v1=JSON.parse(localStorage.getItem('sellStockDB')||'null');
+  if(v1&&v1.name){let p=normaliseProduct({id:uid(),name:v1.name,ean:v1.ean,qty:v1.qty,cost:v1.cost,stock:v1.stock,created:v1.created});return {products:[p],sales:(v1.sales||[]).map(s=>({...s,id:s.id||uid(),productId:p.id,batchId:p.batches[0].id,status:'sold',fee:0,shipping:0})),movements:[]};}
+ }catch(e){console.error(e)}
+ return {products:[],sales:[],movements:[]};
+}
+function save(){
+ localStorage.setItem('stocklyV4',JSON.stringify(db));
+ if(currentUser&&cloudReady&&!isApplyingCloud){
+  $('cloudStatus').textContent='SYNC PENDING';
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncToCloud(),500);
+ }
+}
+async function syncToCloud(){
+ if(!currentUser||!cloudReady)return;
+ try{
+  $('cloudStatus').textContent='SYNCING…';
+  const payload={products:db.products,sales:db.sales,movements:db.movements||[]};
+  const {error}=await supabaseClient.from('stockly_workspaces').upsert({user_id:currentUser.id,data:payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)throw error;
+  $('cloudStatus').textContent='CLOUD SAVED';
+ }catch(e){$('cloudStatus').textContent='SYNC ERROR';console.error('Cloud sync',e);alert('Nie udało się zsynchronizować danych. Sprawdź internet. Nie zamykaj strony, dopóki nie ponowisz synchronizacji.');}
+}
+async function loadCloud(){
+ const {data,error}=await supabaseClient.from('stockly_workspaces').select('data').eq('user_id',currentUser.id).maybeSingle();
+ if(error)throw error;
+ if(data?.data&&Array.isArray(data.data.products)){
+  isApplyingCloud=true;db={products:data.data.products.map(normaliseProduct),sales:Array.isArray(data.data.sales)?data.data.sales:[],movements:Array.isArray(data.data.movements)?data.data.movements:[]};localStorage.setItem('stocklyV4',JSON.stringify(db));isApplyingCloud=false;
+ }else{
+  const legacy=readLegacy();
+  db=legacy;
+  cloudReady=true;
+  if(legacy.products.length){await syncToCloud();localStorage.setItem('stocklyV4',JSON.stringify(db));}
+ }
+ cloudReady=true;render();$('stocklyApp').style.display='block';$('authScreen').style.display='none';$('cloudStatus').textContent='CLOUD CONNECTED';
+ subscribeRealtime();
+}
+function subscribeRealtime(){
+ if(realtimeChannel)supabaseClient.removeChannel(realtimeChannel);
+ realtimeChannel=supabaseClient.channel('stockly-workspace-'+currentUser.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'stockly_workspaces',filter:'user_id=eq.'+currentUser.id},payload=>{
+  if(!payload.new||!payload.new.data)return;
+  // Do not overwrite edits while a local save is pending.
+  if(syncTimer)return;
+  isApplyingCloud=true;db={products:(payload.new.data.products||[]).map(normaliseProduct),sales:payload.new.data.sales||[],movements:payload.new.data.movements||[]};localStorage.setItem('stocklyV4',JSON.stringify(db));isApplyingCloud=false;render();$('cloudStatus').textContent='SYNCED FROM CLOUD';
+ }).subscribe();
+}
+function authMessage(msg){$('authMessage').textContent=msg}
+async function enterApp(session){
+ currentUser=session.user;
+ $('authMessage').textContent='Ładowanie magazynu…';
+ try{await loadCloud()}catch(e){console.error(e);authMessage('Nie udało się pobrać danych: '+(e.message||'sprawdź konfigurację tabeli i internetu'));}
+}
+function withTimeout(promise, ms=15000){
+ return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Brak odpowiedzi Supabase przez 15 sekund. Sprawdź internet i konfigurację adresu/klucza.')),ms))]);
+}
+function authBusy(button,busy,label){if(!button)return;button.disabled=busy;button.dataset.originalLabel ||= button.textContent;button.textContent=busy?label:button.dataset.originalLabel;}
+async function initAuth(){
+ try{
+  if(!SUPABASE_URL||!SUPABASE_KEY){authMessage('Brak adresu lub klucza Supabase w config.js.');return;}
+  if(!window.supabase?.createClient){authMessage('Nie załadowała się biblioteka Supabase. Odśwież stronę lub sprawdź połączenie.');return;}
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const {data,error}=await withTimeout(supabaseClient.auth.getSession());
+  if(error)throw error;
+  if(data?.session)await enterApp(data.session);
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+   if(session&&!currentUser){setTimeout(()=>enterApp(session),0);}
+   else if(!session){currentUser=null;cloudReady=false;$('stocklyApp').style.display='none';$('authScreen').style.display='flex';}
+  });
+ }catch(e){console.error('STOCKLY auth init:',e);authMessage('Błąd połączenia: '+(e.message||'nie udało się uruchomić logowania.'));}
+}
+$('emailLogin').onclick=async()=>{
+ const button=$('emailLogin'),email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!supabaseClient)return authMessage('Połączenie z Supabase nie jest gotowe. Odśwież stronę.');
+ if(!email||!password)return authMessage('Wpisz e-mail i hasło.');
+ authBusy(button,true,'Logowanie…');authMessage('Łączenie z Supabase…');
+ try{const {data,error}=await withTimeout(supabaseClient.auth.signInWithPassword({email,password}));if(error)throw error;if(data?.session)await enterApp(data.session);else authMessage('Logowanie nie zwróciło aktywnej sesji.');}
+ catch(e){console.error('STOCKLY login:',e);authMessage('Nie udało się zalogować: '+(e.message||'sprawdź dane i internet.'));}
+ finally{authBusy(button,false);}
+};
+$('emailSignup').onclick=async()=>{
+ const button=$('emailSignup'),email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!supabaseClient)return authMessage('Połączenie z Supabase nie jest gotowe. Odśwież stronę.');
+ if(!email||password.length<8)return authMessage('Wpisz poprawny e-mail i hasło (minimum 8 znaków).');
+ authBusy(button,true,'Tworzenie konta…');authMessage('Łączenie z Supabase…');
+ try{
+  const {data,error}=await withTimeout(supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}));
+  if(error)throw error;
+  authMessage(data?.session?'Konto utworzone. Otwieram STOCKLY…':'Konto zostało zgłoszone. Sprawdź pocztę i potwierdź adres e-mail, jeśli potwierdzanie jest włączone.');
+  if(data?.session)await enterApp(data.session);
+ }catch(e){console.error('STOCKLY signup:',e);authMessage('Rejestracja nie powiodła się: '+(e.message||'sprawdź internet i ustawienia Supabase.'));}
+ finally{authBusy(button,false);}
+};
+$('googleLogin').onclick=async()=>{if(!supabaseClient)return authMessage('Połączenie z Supabase nie jest gotowe.');try{const {error}=await withTimeout(supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}));if(error)throw error;}catch(e){authMessage('Google: '+(e.message||'nie udało się rozpocząć logowania.'));}};
+$('resetPassword').onclick=async()=>{const email=$('authEmail').value.trim();if(!supabaseClient)return authMessage('Połączenie z Supabase nie jest gotowe.');if(!email)return authMessage('Najpierw wpisz adres e-mail.');try{const {error}=await withTimeout(supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname}));if(error)throw error;authMessage('Jeśli adres jest zarejestrowany, otrzymasz wiadomość z linkiem do resetowania hasła.');}catch(e){authMessage('Błąd: '+(e.message||'spróbuj ponownie.'));}};
+$('logoutBtn').onclick=async()=>{if(confirm('Wylogować się ze STOCKLY?'))await supabaseClient.auth.signOut()};
+function allBatches(p){return p.batches||[]}
+function stock(p,cat){return allBatches(p).reduce((s,b)=>s+Number(b.stock?.[cat]||0),0)}
+function totalStock(p){return ['A','B','C'].reduce((s,c)=>s+stock(p,c),0)}
+function totalCost(p){return allBatches(p).reduce((s,b)=>s+Number(b.costTotal||0),0)}
+function totalQty(p){return allBatches(p).reduce((s,b)=>s+Number(b.qtyInitial||0),0)}
+function unitCost(batch){return batch.qtyInitial>0?batch.costTotal/batch.qtyInitial:0}
+function saleCost(s){let p=db.products.find(x=>x.id===s.productId),b=p?.batches.find(x=>x.id===s.batchId);return b?unitCost(b):Number(s.unitCost||0)}
+function activeSales(){return db.sales.filter(s=>s.status!=='returned')}
+function revenue(s){return Number(s.price||0)-Number(s.fee||0)-Number(s.shipping||0)}
+function profit(s){return revenue(s)-saleCost(s)}
+function sum(arr,fn){return arr.reduce((n,x)=>n+fn(x),0)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+function render(){renderDashboard();renderProducts();renderSales();renderFinance()}
+function renderDashboard(){let sold=activeSales(),rev=sum(sold,revenue),pr=sum(sold,profit);$('sProducts').textContent=db.products.length;$('sStock').textContent=db.products.reduce((n,p)=>n+totalStock(p),0)+' szt.';$('sRevenue').textContent=money(rev);$('sProfit').textContent=money(pr);let recent=db.sales.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);$('recentSales').innerHTML=recent.length?recent.map(s=>saleRow(s,true)).join(''):'<div class="empty">Brak transakcji. Pierwsza sprzedaż pojawi się tutaj.</div>';let ps=db.products.slice(0,4);$('homeProducts').innerHTML=ps.length?ps.map(productCard).join(''):'<div class="empty"><div class="empty-icon">▣</div>Twój magazyn jest gotowy na pierwszy produkt.</div>';bindProductButtons()}
+function productCard(p){return `<div class="product"><div class="product-top"><div><div class="product-name">${esc(p.name)}</div><div class="muted">EAN ${esc(p.ean)}</div></div><span class="chip ${totalStock(p)>0?'good':'warn'}">${totalStock(p)} szt. dostępne</span></div><div class="stockline"><span>A <b>${stock(p,'A')}</b></span><span>B <b>${stock(p,'B')}</b></span><span>C <b>${stock(p,'C')}</b></span><span>Dostawy <b>${p.batches.length}</b></span></div><div class="actions"><button class="btn small" data-detail="${p.id}">Szczegóły produktu</button><button class="btn secondary small" data-addbatch="${p.id}">＋ Dodaj dostawę</button></div></div>`}
+function renderProducts(){let q=($('productSearch')?.value||'').toLowerCase();let ps=db.products.filter(p=>p.name.toLowerCase().includes(q)||p.ean.includes(q));$('productList').innerHTML=ps.length?ps.map(productCard).join(''):'<div class="panel empty">Nie znaleziono produktów.</div>';bindProductButtons()}
+function bindProductButtons(){document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openProduct(b.dataset.detail));document.querySelectorAll('[data-addbatch]').forEach(b=>b.onclick=()=>openBatch(b.dataset.addbatch))}
+$('productSearch').addEventListener('input',renderProducts);
+function renderSales(){let sold=activeSales(),rev=sum(sold,s=>Number(s.price||0));$('saleCount').textContent=db.sales.length;$('avgSale').textContent=money(sold.length?rev/sold.length:0);let f=$('salesFilter').value;let list=db.sales.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).filter(s=>f==='all'||(f==='returned'?s.status==='returned':s.status!=='returned'));$('salesTable').innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>Data</th><th>Produkt</th><th>Jakość</th><th>Platforma</th><th>Cena</th><th>Wynik</th><th>Status</th><th></th></tr></thead><tbody>${list.map(s=>{let p=db.products.find(x=>x.id===s.productId);return `<tr><td>${new Date(s.date).toLocaleDateString('pl-PL')}</td><td>${esc(p?.name||'Usunięty produkt')}</td><td>${esc(s.category)}</td><td>${esc(s.platform||'Inna')}</td><td>${money(s.price)}</td><td class="${profit(s)>=0?'positive':'negative'}">${money(profit(s))}</td><td>${s.status==='returned'?'<span class="negative">Zwrot</span>':'<span class="positive">Sprzedane</span>'}</td><td>${s.status==='returned'?'':`<button class="btn ghost small" data-return="${s.id}">Zwrot</button>`}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Brak transakcji dla wybranego filtra.</div>';document.querySelectorAll('[data-return]').forEach(b=>b.onclick=()=>returnSale(b.dataset.return))}
+$('salesFilter').onchange=renderSales;
+function saleRow(s,compact=false){let p=db.products.find(x=>x.id===s.productId);return `<div class="row"><div style="min-width:0"><div style="font-weight:750;font-size:12px;overflow:hidden;text-overflow:ellipsis">${esc(p?.name||'Produkt')}</div><div class="muted">${new Date(s.date).toLocaleDateString('pl-PL')} · Kat. ${esc(s.category)} · ${esc(s.platform||'Inna')}</div></div><div style="text-align:right;white-space:nowrap"><strong>${money(s.price)}</strong><div class="${profit(s)>=0?'positive':'negative'}" style="font-size:11px">${s.status==='returned'?'Zwrócono':money(profit(s))}</div></div></div>`}
+function renderFinance(){let sold=activeSales(),rev=sum(sold,revenue),cost=sum(sold,saleCost),pr=rev-cost,inventory=sum(db.products,p=>allBatches(p).reduce((n,b)=>n+sum(['A','B','C'],c=>b.stock[c])*unitCost(b),0));$('fRevenue').textContent=money(rev);$('fCost').textContent=money(cost);$('fProfit').textContent=money(pr);$('fInventory').textContent=money(inventory);let fees=sum(sold,s=>Number(s.fee||0)),ship=sum(sold,s=>Number(s.shipping||0));$('financeSummary').innerHTML=`<div class="row"><span class="muted">Sprzedaż brutto</span><strong>${money(sum(sold,s=>Number(s.price||0)))}</strong></div><div class="row"><span class="muted">Prowizje platform</span><strong>${money(fees)}</strong></div><div class="row"><span class="muted">Koszty wysyłki</span><strong>${money(ship)}</strong></div><div class="row"><span class="muted">Koszt sprzedanego towaru</span><strong>${money(cost)}</strong></div><div class="row"><strong>Szacunkowy zysk</strong><strong class="${pr>=0?'positive':'negative'}">${money(pr)}</strong></div>`;let top=db.products.map(p=>({p,n:activeSales().filter(s=>s.productId===p.id).length})).sort((a,b)=>b.n-a.n).slice(0,5);$('topProducts').innerHTML=top.length&&top.some(x=>x.n)?top.map(x=>`<div class="row"><span>${esc(x.p.name)}</span><strong>${x.n} szt.</strong></div>`).join(''):'<div class="empty">Statystyki pojawią się po pierwszych sprzedażach.</div>'}
+function modal(title,subtitle,body){$('modalRoot').innerHTML=`<div class="modal-backdrop" id="backdrop"><div class="modal"><div class="close-row"><div><h2>${title}</h2><div class="muted">${subtitle||''}</div></div><button class="btn ghost small" id="modalClose">Zamknij</button></div>${body}</div></div>`;$('modalClose').onclick=closeModal;$('backdrop').onclick=e=>{if(e.target.id==='backdrop')closeModal()}}
+function closeModal(){$('modalRoot').innerHTML=''}
+function openProductForm(){modal('Dodaj produkt','Utwórz kartę produktu i pierwszą dostawę.',`<div class="field"><label>Nazwa produktu</label><input id="mName" placeholder="Np. Kontroler Xbox"></div><div class="field"><label>Oryginalny kod EAN</label><input id="mEan" inputmode="numeric" placeholder="8–14 cyfr"><div class="actions"><button class="btn secondary" id="scanNew">▦ Skanuj kod aparatem</button></div></div><div class="two"><div class="field"><label>Liczba sztuk w dostawie</label><input id="mQty" type="number" min="1" value="10"></div><div class="field"><label>Koszt całej dostawy (zł)</label><input id="mCost" type="number" min="0" step="0.01" placeholder="500"></div></div><div class="field"><label>Podział jakościowy</label><div class="three"><div><label>A</label><input id="mA" type="number" min="0" value="0"></div><div><label>B</label><input id="mB" type="number" min="0" value="0"></div><div><label>C</label><input id="mC" type="number" min="0" value="0"></div></div><div class="muted" id="mSum">Suma kategorii musi odpowiadać liczbie sztuk.</div></div><div class="actions"><button class="btn full" id="saveProduct">Zapisz produkt</button></div>`);['mQty','mA','mB','mC'].forEach(id=>$(id).oninput=()=>{$('mSum').textContent=`Przypisano ${Number($('mA').value)+Number($('mB').value)+Number($('mC').value)} z ${Number($('mQty').value)} szt.`});$('scanNew').onclick=()=>startScanner(v=>{$('mEan').value=v});$('saveProduct').onclick=()=>{let name=$('mName').value.trim(),ean=$('mEan').value.trim(),qty=+$('mQty').value,cost=+$('mCost').value,a=+$('mA').value,b=+$('mB').value,c=+$('mC').value;if(!name||!/^[0-9]{8,14}$/.test(ean))return alert('Wpisz nazwę i poprawny EAN (8–14 cyfr).');if(!Number.isInteger(qty)||qty<1||![a,b,c].every(Number.isInteger)||a<0||b<0||c<0||a+b+c!==qty)return alert('Suma A+B+C musi równać się liczbie sztuk.');if(!Number.isFinite(cost)||cost<0)return alert('Wpisz prawidłowy koszt dostawy.');let p=db.products.find(x=>x.ean===ean);if(p){if(!confirm('Produkt z tym EAN już istnieje. Dodać tę dostawę do istniejącego produktu?'))return;addBatchData(p,qty,cost,{A:a,B:b,C:c})}else{p={id:uid(),name,ean,createdAt:now(),batches:[]};db.products.push(p);addBatchData(p,qty,cost,{A:a,B:b,C:c})}save();render();closeModal();showPage('products')}}
+function addBatchData(p,qty,cost,stockObj){p.batches.push({id:uid(),qtyInitial:qty,costTotal:cost,stock:stockObj,createdAt:now()});db.movements.push({id:uid(),productId:p.id,type:'delivery',qty,details:'Dodano dostawę',date:now()})}
+function openBatch(id){let p=db.products.find(x=>x.id===id);if(!p)return;modal('Dodaj dostawę',`Produkt: ${esc(p.name)} · EAN ${esc(p.ean)}`,`<div class="two"><div class="field"><label>Liczba sztuk</label><input id="bQty" type="number" min="1" value="10"></div><div class="field"><label>Koszt dostawy (zł)</label><input id="bCost" type="number" min="0" step="0.01"></div></div><div class="field"><label>Podział jakościowy</label><div class="three"><div><label>A</label><input id="bA" type="number" min="0" value="0"></div><div><label>B</label><input id="bB" type="number" min="0" value="0"></div><div><label>C</label><input id="bC" type="number" min="0" value="0"></div></div><div class="muted" id="bSum">Suma kategorii musi odpowiadać liczbie sztuk.</div></div><button class="btn full" id="saveBatch">Dodaj dostawę</button>`);['bQty','bA','bB','bC'].forEach(id=>$(id).oninput=()=>{$('bSum').textContent=`Przypisano ${Number($('bA').value)+Number($('bB').value)+Number($('bC').value)} z ${Number($('bQty').value)} szt.`});$('saveBatch').onclick=()=>{let q=+$('bQty').value,cost=+$('bCost').value,a=+$('bA').value,b=+$('bB').value,c=+$('bC').value;if(!Number.isInteger(q)||q<1||![a,b,c].every(Number.isInteger)||a<0||b<0||c<0||a+b+c!==q||!Number.isFinite(cost)||cost<0)return alert('Sprawdź ilość, koszt i podział A/B/C.');addBatchData(p,q,cost,{A:a,B:b,C:c});save();render();closeModal()}}
+function openProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;let batches=p.batches.map((b,i)=>`<div class="row"><div><strong>Dostawa ${i+1}</strong><div class="muted">${new Date(b.createdAt).toLocaleDateString('pl-PL')} · Koszt ${money(b.costTotal)}</div><div class="muted">A ${b.stock.A} · B ${b.stock.B} · C ${b.stock.C}</div></div><span class="chip">${b.qtyInitial} szt. początkowo</span></div>`).join('');let history=db.sales.filter(s=>s.productId===id).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);modal(esc(p.name),`EAN ${esc(p.ean)} · ${p.batches.length} dostaw`, `<div class="mini-grid"><div class="mini-box"><small>Łączny stan</small><b>${totalStock(p)} szt.</b></div><div class="mini-box"><small>Sprzedane</small><b>${db.sales.filter(s=>s.productId===id&&s.status!=='returned').length} szt.</b></div><div class="mini-box"><small>Śr. koszt szt.</small><b>${money(totalQty(p)?totalCost(p)/totalQty(p):0)}</b></div></div><div class="stockline"><span>A <b>${stock(p,'A')}</b></span><span>B <b>${stock(p,'B')}</b></span><span>C <b>${stock(p,'C')}</b></span></div><h3 class="panel-title">Dostawy</h3>${batches}<div class="actions"><button class="btn" id="detailBatch">＋ Dodaj dostawę</button><button class="btn secondary" id="detailSale">Zarejestruj sprzedaż</button></div><div class="divider"></div><h3 class="panel-title">Ostatnia aktywność</h3>${history.length?history.map(s=>saleRow(s,true)).join(''):'<div class="muted">Brak transakcji dla tego produktu.</div>'}`);$('detailBatch').onclick=()=>{closeModal();openBatch(id)};$('detailSale').onclick=()=>{closeModal();openSale(id)};
+const deleteBtn=document.createElement('button');
+deleteBtn.className='btn';
+deleteBtn.textContent='Usuń produkt';
+deleteBtn.style.cssText='background:#8b2020;margin-top:12px;width:100%';
+deleteBtn.onclick=()=>deleteProduct(id);
+$('modalRoot').querySelector('.modal').appendChild(deleteBtn)}
+function deleteProduct(id){
+ const product=db.products.find(p=>p.id===id);
+ if(!product)return;
+ const relatedSales=db.sales.filter(s=>s.productId===id).length;
+ const relatedMovements=(db.movements||[]).filter(m=>m.productId===id).length;
+ const ok=confirm(`USUNĄĆ PRODUKT „${product.name}”?\n\nZostaną usunięte wszystkie dostawy, ${relatedSales} sprzedaży i ${relatedMovements} wpisów historii. Tej operacji nie można cofnąć.`);
+ if(!ok)return;
+ db.products=db.products.filter(p=>p.id!==id);
+ db.sales=db.sales.filter(s=>s.productId!==id);
+ db.movements=(db.movements||[]).filter(m=>m.productId!==id);
+ save();
+ render();
+ closeModal();
+ showPage('products');
+ alert('Produkt i powiązana historia zostały usunięte.');
+}
+
+function openSale(preselected=null){saleProductId=preselected;let opts=db.products.map(p=>`<option value="${p.id}" ${p.id===preselected?'selected':''}>${esc(p.name)} · ${esc(p.ean)}</option>`).join('');modal('Nowa sprzedaż','Zeskanuj kod produktu lub wybierz go z listy.',`<div class="field"><label>Produkt</label><select id="saleProduct">${opts||'<option value="">Brak produktów</option>'}</select><div class="actions"><button class="btn secondary" id="scanSale">▦ Skanuj EAN</button></div></div><div class="field"><label>Kod EAN</label><input id="saleEan" inputmode="numeric" placeholder="Kod zostanie uzupełniony po skanowaniu"></div><div class="field"><label>Kategoria jakości</label><div class="quality"><button data-q="A" class="selected">A</button><button data-q="B">B</button><button data-q="C">C</button></div><div id="saleAvailable" class="muted" style="margin-top:7px"></div></div><div class="field"><label>Cena sprzedaży (zł)</label><input id="salePrice" type="number" min="0.01" step="0.01" placeholder="Np. 129,00"></div><div class="two"><div class="field"><label>Platforma</label><select id="salePlatform"><option>Vinted</option><option>OLX</option><option>Allegro</option><option>Facebook Marketplace</option><option>Inna</option></select></div><div class="field"><label>Prowizja (zł)</label><input id="saleFee" type="number" min="0" step="0.01" value="0"></div></div><div class="field"><label>Koszt wysyłki po Twojej stronie (zł)</label><input id="saleShipping" type="number" min="0" step="0.01" value="0"></div><div class="notice">System dobierze najstarszą dostawę z dostępnym stanem w wybranej kategorii. Koszt zakupu zostanie pobrany z tej dostawy.</div><button class="btn full" id="saveSale">Zapisz transakcję</button>`);document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{saleCategory=b.dataset.q;document.querySelectorAll('[data-q]').forEach(x=>x.classList.toggle('selected',x===b));updateSaleAvailable()});$('saleProduct').onchange=()=>{$('saleEan').value=db.products.find(p=>p.id===$('saleProduct').value)?.ean||'';updateSaleAvailable()};$('scanSale').onclick=()=>startScanner(code=>{let p=db.products.find(x=>x.ean===code);if(p){$('saleProduct').value=p.id;$('saleEan').value=code;updateSaleAvailable()}else alert('Nie znaleziono produktu z kodem '+code)});$('saveSale').onclick=saveSale;$('saleEan').value=db.products.find(p=>p.id===preselected)?.ean||'';updateSaleAvailable()}
+function updateSaleAvailable(){let p=db.products.find(x=>x.id===$('saleProduct')?.value);$('saleAvailable').textContent=p?`Dostępne w kategorii ${saleCategory}: ${stock(p,saleCategory)} szt.`:'Wybierz produkt.'}
+function saveSale(){let p=db.products.find(x=>x.id===$('saleProduct').value),ean=$('saleEan').value.trim(),price=+$('salePrice').value,fee=+$('saleFee').value,shipping=+$('saleShipping').value;if(!p)return alert('Wybierz produkt.');if(ean!==p.ean)return alert('Kod EAN nie pasuje do wybranego produktu.');if(!Number.isFinite(price)||price<=0||!Number.isFinite(fee)||fee<0||!Number.isFinite(shipping)||shipping<0)return alert('Sprawdź cenę, prowizję i koszt wysyłki.');let batch=p.batches.find(b=>b.stock[saleCategory]>0);if(!batch)return alert('Brak dostępnych sztuk w tej kategorii jakości.');batch.stock[saleCategory]--;db.sales.push({id:uid(),productId:p.id,batchId:batch.id,ean,category:saleCategory,price,fee,shipping,platform:$('salePlatform').value,date:now(),status:'sold',unitCost:unitCost(batch)});save();render();closeModal();showPage('sales')}
+function returnSale(id){let s=db.sales.find(x=>x.id===id);if(!s||s.status==='returned')return;if(!confirm('Oznaczyć transakcję jako zwróconą i przywrócić sztukę do magazynu?'))return;let p=db.products.find(x=>x.id===s.productId),b=p?.batches.find(x=>x.id===s.batchId);if(!p||!b)return alert('Nie można odnaleźć produktu lub dostawy.');s.status='returned';s.returnedAt=now();b.stock[s.category]++;save();render()}
+function openAdjust(){let opts=db.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');modal('Korekta stanu','Zapisz zmianę liczby sztuk w magazynie.',`<div class="field"><label>Produkt</label><select id="adjProduct">${opts}</select></div><div class="field"><label>Dostawa</label><select id="adjBatch"></select></div><div class="two"><div class="field"><label>Kategoria</label><select id="adjCat"><option>A</option><option>B</option><option>C</option></select></div><div class="field"><label>Zmiana ilości</label><input id="adjQty" type="number" step="1" placeholder="Np. 2 lub -1"></div></div><div class="field"><label>Powód korekty</label><input id="adjReason" placeholder="Np. odnaleziono / uszkodzenie"></div><button class="btn full" id="saveAdjust">Zapisz korektę</button>`);function batches(){let p=db.products.find(x=>x.id===$('adjProduct').value);$('adjBatch').innerHTML=(p?.batches||[]).map((b,i)=>`<option value="${b.id}">Dostawa ${i+1} · ${new Date(b.createdAt).toLocaleDateString('pl-PL')}</option>`).join('')}$('adjProduct').onchange=batches;batches();$('saveAdjust').onclick=()=>{let p=db.products.find(x=>x.id===$('adjProduct').value),b=p?.batches.find(x=>x.id===$('adjBatch').value),cat=$('adjCat').value,q=Number($('adjQty').value),reason=$('adjReason').value.trim();if(!b||!Number.isInteger(q)||q===0||!reason)return alert('Uzupełnij wszystkie pola.');if(b.stock[cat]+q<0)return alert('Korekta nie może ustawić ujemnego stanu.');b.stock[cat]+=q;db.movements.push({id:uid(),productId:p.id,batchId:b.id,type:'adjustment',category:cat,qty:q,details:reason,date:now()});save();render();closeModal()}}
+function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('backupBtn').onclick=()=>download('stockly-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2),'application/json');$('csvBtn').onclick=()=>{let rows=[['data','produkt','ean','kategoria','platforma','cena_sprzedazy','prowizja','koszt_wysylki','koszt_towaru','zysk_szacunkowy','status'],...db.sales.map(s=>[s.date,db.products.find(p=>p.id===s.productId)?.name||'',s.ean,s.category,s.platform,s.price,s.fee,s.shipping,saleCost(s),profit(s),s.status])];download('stockly-transakcje.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8')};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.products)||!Array.isArray(x.sales))throw Error();if(confirm('Przywrócenie kopii zastąpi aktualną bazę STOCKLY. Kontynuować?')){db={products:x.products.map(normaliseProduct),sales:x.sales,movements:Array.isArray(x.movements)?x.movements:[]};save();render();alert('Kopia została przywrócona.')}}catch(err){alert('Plik kopii jest nieprawidłowy.')}e.target.value=''};
+$('addProduct').onclick=openProductForm;$('quickAdd').onclick=()=>{showPage('products');openProductForm()};$('quickSale').onclick=()=>{if(!db.products.length)return alert('Najpierw dodaj produkt do magazynu.');openSale()};$('newSale').onclick=()=>{if(!db.products.length)return alert('Najpierw dodaj produkt do magazynu.');openSale()};$('adjustBtn').onclick=()=>db.products.length?openAdjust():alert('Najpierw dodaj produkt.');
+async function startScanner(callback){if(!window.Html5Qrcode){alert('Moduł skanowania nie został załadowany. Sprawdź połączenie z internetem.');return}scanCallback=callback;$('scannerModal').classList.remove('hidden');try{scanner=new Html5Qrcode('reader');await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:130},formatsToSupport:[Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E]},async code=>{let cb=scanCallback;await stopScanner();cb?.(code)},()=>{})}catch(e){await stopScanner();alert('Nie udało się uruchomić aparatu. Sprawdź uprawnienia Safari i otwórz stronę przez HTTPS.')}}
+async function stopScanner(){if(scanner){try{await scanner.stop();scanner.clear()}catch(e){}scanner=null}$('scannerModal').classList.add('hidden')}$('closeScanner').onclick=stopScanner;
+initAuth();if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>
