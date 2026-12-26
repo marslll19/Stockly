@@ -1,19 +1,28 @@
-STOCKLY V4 FIX 2 - PAKIET NAPRAWCZY
+STOCKLY V5.1 - GOTOWY PAKIET
 
-WGRANIE NA GITHUB PAGES
-1. Rozpakuj ZIP.
-2. W repozytorium Stockly podmień index.html, config.js, sw.js, manifest.webmanifest i icon.png plikami z folderu STOCKLY_V4.
-3. Zatwierdź Commit changes. Pliki muszą leżeć w głównym katalogu repozytorium, obok siebie.
-4. Otwórz https://marslll19.github.io/Stockly/ w Safari i odśwież stronę. Jeśli nadal widzisz starą wersję, zamknij kartę i otwórz link ponownie.
+PLIKI DO WDROZENIA
+- index.html - aplikacja STOCKLY, wykresy, zarzadzanie zdjeciami, reset/usuwanie produktow i uklad desktop/mobile
+- config.js - dotychczasowa konfiguracja Supabase, zachowana bez zmian
+- sw.js - service worker z nowym identyfikatorem cache
+- manifest.webmanifest - konfiguracja PWA
+- icon.png - ikona aplikacji
 
-KONFIGURACJA
-config.js zawiera Project URL i publiczny Publishable key. Nie dodawaj service_role ani secret key.
+WDROZENIE NA GITHUB PAGES
+1. Przed aktualizacja zaloguj sie do STOCKLY i pobierz kopie JSON w sekcji Wiecej.
+2. Rozpakuj ZIP.
+3. W repozytorium https://github.com/marslll19/Stockly wgraj pliki z folderu STOCKLY_V5 do glownego katalogu.
+4. Zastap index.html, sw.js, manifest.webmanifest i icon.png. config.js jest dolaczony bez zmian; mozesz go pozostawic, jesli juz jest w repozytorium.
+5. Nie dodawaj ani nie uruchamiaj zadnego database.sql. Nie zmieniaj ustawien Supabase.
+6. Zatwierdz Commit changes.
+7. Otworz https://marslll19.github.io/Stockly/ na komputerze i telefonie.
 
-BAZA
-Nie uruchamiaj ponownie database.sql, jeśli wcześniej pojawił się komunikat Success i tabela stockly_workspaces została utworzona.
+FUNKCJE
+- Wykres przychodu i zysku, sprzedaz miesieczna, platformy, kategorie A/B/C oraz marza.
+- Filtry wykresow: 7, 30, 90 dni i caly okres.
+- Zdjecia produktu: aparat/galeria, podglad, zmiana i usuwanie.
+- Reset produktu: zeruje stan dostaw i usuwa sprzedaze oraz historie ruchow produktu; zachowuje karte i zdjecie.
+- Usuwanie produktu: usuwa karte, dostawy, sprzedaze i historie ruchow.
+- Responsywny uklad desktop/tablet/mobile.
 
-NAPRAWA
-Ta wersja dodaje obsługę błędów i limit czasu dla logowania/rejestracji, aby zamiast wiecznego komunikatu pokazać konkretny błąd. Jeśli problem zostanie, przepisz dokładny komunikat z ekranu.
-
-WAŻNE
-Jeśli w Supabase Auth > Users nie ma konta, rejestracja nie została zakończona. Nie wysyłaj nikomu hasła ani klucza service_role.
+TESTY
+Pakiet przeszedl kontrole skladni JavaScript, walidacje struktury HTML, kontrole unikalnosci funkcji aplikacji i sprawdzenie obecnosci wymaganych zasobow. Test logowania i synchronizacji na koncie Supabase wymaga uruchomienia wdrozonej aplikacji w przegladarce z dostepem do internetu.
